@@ -1,3 +1,4 @@
+import os
 from flask import Flask, request, jsonify, g
 from flask_cors import CORS
 from db import init_db, get_db, WEEKDAYS
@@ -573,4 +574,4 @@ def update_settings():
 
 
 if __name__ == '__main__':
-    app.run(host='127.0.0.1', port=5000, debug=True)
+    app.run(host='0.0.0.0', port=int(os.environ.get('PORT', 5000)), debug=False)

@@ -1,7 +1,7 @@
 import sqlite3
 import os
 
-DB_PATH = os.path.join(os.path.dirname(__file__), 'lifesync.db')
+DB_PATH = os.environ.get("DB_PATH", os.path.join(os.path.dirname(__file__), "lifesync.db"))
 
 WEEKDAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
 
