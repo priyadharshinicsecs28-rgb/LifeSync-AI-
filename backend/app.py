@@ -11,7 +11,19 @@ from services import (
 )
 
 app = Flask(__name__)
-CORS(app)
+CORS(
+    app,
+    resources={
+        r"/api/*": {
+            "origins": [
+                "https://life-sync-ai-ten.vercel.app",
+                "http://localhost:5173",
+                "http://127.0.0.1:5173",
+            ]
+        }
+    },
+    supports_credentials=True,
+)
 
 init_db()
 
