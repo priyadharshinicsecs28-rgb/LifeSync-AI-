@@ -1,5 +1,14 @@
-const rawBase = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
-const API_BASE = rawBase === '/api' || rawBase.endsWith('/api') ? rawBase : `${rawBase}/api`;
+const rawEnv = (import.meta.env.VITE_API_URL || '').trim();
+let API_BASE = '/api';
+if (rawEnv && rawEnv !== '/api') {
+  try {
+    const parsed = new URL(rawEnv);
+    API_BASE = `${parsed.origin}/api`;
+  } catch {
+    const cleaned = rawEnv.replace(/\s+copy$/i, '').replace(/\/+$/, '');
+    API_BASE = cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
+  }
+}
 
 export function getToken() {
   return localStorage.getItem('lifesync_token');
